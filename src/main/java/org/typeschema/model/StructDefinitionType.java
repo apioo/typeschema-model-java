@@ -2,25 +2,25 @@ package org.typeschema.model;
 
 import com.fasterxml.jackson.annotation.*;
 
-@JsonClassDescription("Represents an object with a fixed set of properties (such as a class or record). Supports inheritance and explicit property typing.")
+@JsonClassDescription("An object with a fixed set of named properties, like a class or record. Each property has its own type, and a struct can inherit properties from a parent struct.")
 public class StructDefinitionType extends DefinitionType {
-    @JsonPropertyDescription("When set to true, marks this struct as an abstract base type that cannot be instantiated directly.")
+    @JsonPropertyDescription("If true, this struct is abstract: it is only used as a parent for other structs and no instance can be created from it. Defaults to false.")
     @JsonProperty("base")
     private Boolean base;
 
-    @JsonPropertyDescription("The property name used to determine the concrete subclass during deserialization.")
+    @JsonPropertyDescription("The name of the property whose value tells which child struct an object represents, e.g. 'type'. Used for polymorphism on base structs, requires 'mapping'.")
     @JsonProperty("discriminator")
     private String discriminator;
 
-    @JsonPropertyDescription("Maps discriminator field values to their corresponding definition names to support polymorphism.")
+    @JsonPropertyDescription("Required if 'discriminator' is set. Each key is the name of a child struct definition and each value is the discriminator value which selects it, e.g. {\"Dog\": \"dog\"}.")
     @JsonProperty("mapping")
     private java.util.Map<String, String> mapping;
 
-    @JsonPropertyDescription("A reference to another struct definition from which this struct inherits properties.")
+    @JsonPropertyDescription("A reference to a parent struct. This struct inherits all properties of the parent. If the parent uses generics, they can be set through the 'template' of the reference.")
     @JsonProperty("parent")
     private ReferencePropertyType parent;
 
-    @JsonPropertyDescription("A map of property names to their respective schema definitions.")
+    @JsonPropertyDescription("The properties of this struct. Each key is a property name and each value describes the type of that property.")
     @JsonProperty("properties")
     private java.util.Map<String, PropertyType> properties;
 

@@ -8,17 +8,17 @@ import com.fasterxml.jackson.annotation.*;
     @JsonSubTypes.Type(value = MapDefinitionType.class, name = "map"),
     @JsonSubTypes.Type(value = StructDefinitionType.class, name = "struct"),
 })
-@JsonClassDescription("The abstract base type for all schema definitions. It provides common metadata such as descriptions and deprecation status.")
+@JsonClassDescription("The abstract base type for all entries under 'definitions'. A definition is either a struct, a map or an array. It contains the fields which all of them share.")
 public abstract class DefinitionType {
-    @JsonPropertyDescription("Indicates whether this type is deprecated and should not be used in new implementations.")
+    @JsonPropertyDescription("If true, this definition is outdated and should no longer be used.")
     @JsonProperty("deprecated")
     private Boolean deprecated;
 
-    @JsonPropertyDescription("A brief explanation of the purpose and usage of this definition.")
+    @JsonPropertyDescription("A short text which explains the purpose of this definition.")
     @JsonProperty("description")
     private String description;
 
-    @JsonPropertyDescription("The discriminator value used to identify the specific definition type.")
+    @JsonPropertyDescription("The kind of definition: 'struct', 'map' or 'array'.")
     @JsonProperty("type")
     private String type;
 

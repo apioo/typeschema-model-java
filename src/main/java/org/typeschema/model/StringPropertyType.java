@@ -2,13 +2,13 @@ package org.typeschema.model;
 
 import com.fasterxml.jackson.annotation.*;
 
-@JsonClassDescription("Represents a sequence of characters, with optional formatting rules.")
+@JsonClassDescription("A text value, optionally with a specific format.")
 public class StringPropertyType extends ScalarPropertyType {
-    @JsonPropertyDescription("The default string value to use if the property is omitted.")
+    @JsonPropertyDescription("The value to use if the property is not provided.")
     @JsonProperty("default")
     private String _default;
 
-    @JsonPropertyDescription("Specifies a semantic format or hint for the string value (e.g., 'date-time', 'email', 'uri').")
+    @JsonPropertyDescription("The format of the string: 'date', 'date-time' or 'time'. A code generator may use a matching native type, otherwise it should use a string.")
     @JsonProperty("format")
     private String format;
 

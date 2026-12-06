@@ -7,13 +7,13 @@ import com.fasterxml.jackson.annotation.*;
     @JsonSubTypes.Type(value = ArrayPropertyType.class, name = "array"),
     @JsonSubTypes.Type(value = MapPropertyType.class, name = "map"),
 })
-@JsonClassDescription("The abstract base type for properties that define inline collections (maps or arrays).")
+@JsonClassDescription("The abstract base type for map and array properties, which are declared directly at the property instead of as a separate definition.")
 public abstract class CollectionPropertyType extends PropertyType {
-    @JsonPropertyDescription("The schema definition for the items contained within this collection property.")
+    @JsonPropertyDescription("The type of every item in an array, or of every value in a map.")
     @JsonProperty("schema")
     private PropertyType schema;
 
-    @JsonPropertyDescription("The collection type identifier.")
+    @JsonPropertyDescription("The kind of collection: 'map' or 'array'.")
     @JsonProperty("type")
     private String type;
 

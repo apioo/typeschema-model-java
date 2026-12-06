@@ -2,9 +2,9 @@ package org.typeschema.model;
 
 import com.fasterxml.jackson.annotation.*;
 
-@JsonClassDescription("Represents a generic placeholder type that is resolved at runtime or via template arguments.")
+@JsonClassDescription("A placeholder for a type which is not fixed yet. The concrete type is chosen through the 'template' of a reference which points to the surrounding definition.")
 public class GenericPropertyType extends PropertyType {
-    @JsonPropertyDescription("The generic parameter name (e.g., 'T'), which is bound via the template map in a reference.")
+    @JsonPropertyDescription("The name of the placeholder, e.g. 'T'. It is used as key in the 'template' of a reference.")
     @JsonProperty("name")
     private String name;
 

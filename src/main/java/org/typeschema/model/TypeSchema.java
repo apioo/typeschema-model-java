@@ -2,17 +2,17 @@ package org.typeschema.model;
 
 import com.fasterxml.jackson.annotation.*;
 
-@JsonClassDescription("The root document object containing namespace imports, type definitions, and the root entry point.")
+@JsonClassDescription("The top-level object of a TypeSchema document. It contains the imports, the definitions and the name of the root definition.")
 public class TypeSchema {
-    @JsonPropertyDescription("A dictionary mapping definition names to their respective schema definitions.")
+    @JsonPropertyDescription("All types of this document. Each key is the name of a type and each value is its definition.")
     @JsonProperty("definitions")
     private java.util.Map<String, DefinitionType> definitions;
 
-    @JsonPropertyDescription("Maps namespace aliases to external TypeSchema document locations.")
+    @JsonPropertyDescription("Includes other TypeSchema documents. Each key is a freely chosen namespace and each value is the URL of a document (file, http or https).")
     @JsonProperty("import")
     private java.util.Map<String, String> _import;
 
-    @JsonPropertyDescription("The name of the primary entry-point definition for this schema.")
+    @JsonPropertyDescription("Optional name of the main definition, which is the entry point of this document.")
     @JsonProperty("root")
     private String root;
 

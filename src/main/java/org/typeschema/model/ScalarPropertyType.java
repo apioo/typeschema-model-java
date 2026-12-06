@@ -9,9 +9,9 @@ import com.fasterxml.jackson.annotation.*;
     @JsonSubTypes.Type(value = NumberPropertyType.class, name = "number"),
     @JsonSubTypes.Type(value = StringPropertyType.class, name = "string"),
 })
-@JsonClassDescription("The abstract base type for simple scalar value properties (strings, integers, numbers, booleans).")
+@JsonClassDescription("The abstract base type for properties which hold a single simple value: string, integer, number or boolean.")
 public abstract class ScalarPropertyType extends PropertyType {
-    @JsonPropertyDescription("The specific scalar type name.")
+    @JsonPropertyDescription("The kind of scalar: 'string', 'integer', 'number' or 'boolean'.")
     @JsonProperty("type")
     private String type;
 

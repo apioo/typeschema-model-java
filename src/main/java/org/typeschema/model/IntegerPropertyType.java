@@ -2,9 +2,9 @@ package org.typeschema.model;
 
 import com.fasterxml.jackson.annotation.*;
 
-@JsonClassDescription("Represents a whole number without fractional components.")
+@JsonClassDescription("A whole number without a fractional part.")
 public class IntegerPropertyType extends ScalarPropertyType {
-    @JsonPropertyDescription("The default integer value to use if the property is omitted.")
+    @JsonPropertyDescription("The value to use if the property is not provided.")
     @JsonProperty("default")
     private Integer _default;
 

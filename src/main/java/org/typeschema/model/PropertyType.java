@@ -14,21 +14,21 @@ import com.fasterxml.jackson.annotation.*;
     @JsonSubTypes.Type(value = ReferencePropertyType.class, name = "reference"),
     @JsonSubTypes.Type(value = StringPropertyType.class, name = "string"),
 })
-@JsonClassDescription("The abstract base type for all property definitions within a struct or collection.")
+@JsonClassDescription("The abstract base type for the types of struct properties, array items and map values. It contains the fields which all of them share.")
 public abstract class PropertyType {
-    @JsonPropertyDescription("Indicates whether this property is deprecated and should no longer be used.")
+    @JsonPropertyDescription("If true, this property is outdated and should no longer be used.")
     @JsonProperty("deprecated")
     private Boolean deprecated;
 
-    @JsonPropertyDescription("Documentation explaining the purpose and usage of this property.")
+    @JsonPropertyDescription("A short text which explains the purpose of this property.")
     @JsonProperty("description")
     private String description;
 
-    @JsonPropertyDescription("Indicates whether this property accepts a null value.")
+    @JsonPropertyDescription("If true, the value of this property can also be null.")
     @JsonProperty("nullable")
     private Boolean nullable;
 
-    @JsonPropertyDescription("The discriminator value used to identify the specific property type.")
+    @JsonPropertyDescription("The kind of property: 'string', 'integer', 'number', 'boolean', 'map', 'array', 'any', 'generic' or 'reference'.")
     @JsonProperty("type")
     private String type;
 

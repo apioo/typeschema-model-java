@@ -2,9 +2,9 @@ package org.typeschema.model;
 
 import com.fasterxml.jackson.annotation.*;
 
-@JsonClassDescription("Represents a boolean true or false value.")
+@JsonClassDescription("A boolean value: true or false.")
 public class BooleanPropertyType extends ScalarPropertyType {
-    @JsonPropertyDescription("The default boolean value to use if the property is omitted.")
+    @JsonPropertyDescription("The value to use if the property is not provided.")
     @JsonProperty("default")
     private Boolean _default;
 

@@ -2,7 +2,7 @@ package org.typeschema.model;
 
 import com.fasterxml.jackson.annotation.*;
 
-@JsonClassDescription("Represents a property containing a list of items that share the same schema.")
+@JsonClassDescription("A property which holds an ordered list where all items have the same type.")
 public class ArrayPropertyType extends CollectionPropertyType {
     @JsonProperty("type")
     private String type = "array";

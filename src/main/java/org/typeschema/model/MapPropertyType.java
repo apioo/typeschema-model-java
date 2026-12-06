@@ -2,7 +2,7 @@ package org.typeschema.model;
 
 import com.fasterxml.jackson.annotation.*;
 
-@JsonClassDescription("Represents a property containing a key-value map where all values share the same schema.")
+@JsonClassDescription("A property which holds a map (dictionary) with arbitrary string keys, where all values have the same type.")
 public class MapPropertyType extends CollectionPropertyType {
     @JsonProperty("type")
     private String type = "map";

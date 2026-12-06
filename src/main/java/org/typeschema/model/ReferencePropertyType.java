@@ -2,13 +2,13 @@ package org.typeschema.model;
 
 import com.fasterxml.jackson.annotation.*;
 
-@JsonClassDescription("Represents a reference to a type defined in the global definitions dictionary.")
+@JsonClassDescription("A reference to a type which is defined under 'definitions', either in this document or in an imported one.")
 public class ReferencePropertyType extends PropertyType {
-    @JsonPropertyDescription("The key of the target definition in the definitions map.")
+    @JsonPropertyDescription("The name of the referenced definition under 'definitions'. A type from an imported document is written as 'namespace:Name'.")
     @JsonProperty("target")
     private String target;
 
-    @JsonPropertyDescription("Binds generic parameter names in the target definition to concrete definition names.")
+    @JsonPropertyDescription("Sets concrete types for the generics of the target. Each key is a generic name, e.g. 'T', and each value is the name of the definition which replaces it.")
     @JsonProperty("template")
     private java.util.Map<String, String> template;
 

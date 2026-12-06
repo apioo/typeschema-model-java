@@ -2,7 +2,7 @@ package org.typeschema.model;
 
 import com.fasterxml.jackson.annotation.*;
 
-@JsonClassDescription("Represents a key-value map with dynamic key names where all values conform to the same schema.")
+@JsonClassDescription("A map (dictionary) with arbitrary string keys, where all values have the same type.")
 public class MapDefinitionType extends CollectionDefinitionType {
     @JsonProperty("type")
     private String type = "map";

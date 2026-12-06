@@ -2,9 +2,9 @@ package org.typeschema.model;
 
 import com.fasterxml.jackson.annotation.*;
 
-@JsonClassDescription("Represents a numeric value, including floating-point and decimal numbers.")
+@JsonClassDescription("A number which can have a fractional part (floating-point or decimal).")
 public class NumberPropertyType extends ScalarPropertyType {
-    @JsonPropertyDescription("The default number value to use if the property is omitted.")
+    @JsonPropertyDescription("The value to use if the property is not provided.")
     @JsonProperty("default")
     private Double _default;
 
