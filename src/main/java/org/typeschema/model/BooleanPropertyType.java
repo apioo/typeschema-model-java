@@ -8,9 +8,6 @@ public class BooleanPropertyType extends ScalarPropertyType {
     @JsonProperty("default")
     private Boolean _default;
 
-    @JsonProperty("type")
-    private String type = "boolean";
-
 
     public void setDefault(Boolean _default) {
         this._default = _default;
@@ -18,14 +15,6 @@ public class BooleanPropertyType extends ScalarPropertyType {
 
     public Boolean getDefault() {
         return this._default;
-    }
-
-    public void setType(String type) {
-        this.type = type;
-    }
-
-    public String getType() {
-        return this.type;
     }
 }
 

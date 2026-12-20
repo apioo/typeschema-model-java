@@ -8,9 +8,6 @@ public class IntegerPropertyType extends ScalarPropertyType {
     @JsonProperty("default")
     private Integer _default;
 
-    @JsonProperty("type")
-    private String type = "integer";
-
 
     public void setDefault(Integer _default) {
         this._default = _default;
@@ -18,14 +15,6 @@ public class IntegerPropertyType extends ScalarPropertyType {
 
     public Integer getDefault() {
         return this._default;
-    }
-
-    public void setType(String type) {
-        this.type = type;
-    }
-
-    public String getType() {
-        return this.type;
     }
 }
 

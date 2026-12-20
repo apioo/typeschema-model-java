@@ -13,10 +13,6 @@ public abstract class CollectionDefinitionType extends DefinitionType {
     @JsonProperty("schema")
     private PropertyType schema;
 
-    @JsonPropertyDescription("The kind of collection: 'map' or 'array'.")
-    @JsonProperty("type")
-    private String type;
-
 
     public void setSchema(PropertyType schema) {
         this.schema = schema;
@@ -24,14 +20,6 @@ public abstract class CollectionDefinitionType extends DefinitionType {
 
     public PropertyType getSchema() {
         return this.schema;
-    }
-
-    public void setType(String type) {
-        this.type = type;
-    }
-
-    public String getType() {
-        return this.type;
     }
 }
 
